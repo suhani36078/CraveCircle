@@ -1,0 +1,10 @@
+<?php
+require '../config/db.php';require '../includes/functions.php';require_customer();$page_title='Scan product';$msg='';$type='success';
+if($_SERVER['REQUEST_METHOD']==='POST'){$code=strtoupper(trim($_POST['code']??''));$uid=(int)$_SESSION['user_id'];$row=null;
+try{$pdo->beginTransaction();$q=$pdo->prepare('SELECT pc.*,p.product_name,p.points_value FROM product_codes pc JOIN products p ON p.product_id=pc.product_id WHERE pc.unique_code=? FOR UPDATE');$q->execute([$code]);$row=$q->fetch();
+if(!$row){$msg='Code not found.';$type='error';$result='invalid';}
+elseif($row['status']!=='unused'){$msg='This code has already been used or is inactive.';$type='error';$result='used';}
+else{$q=$pdo->prepare("UPDATE product_codes SET status='redeemed',redeemed_by=?,redeemed_at=NOW() WHERE code_id=? AND status='unused'");$q->execute([$uid,$row['code_id']]);if($q->rowCount()===1){$q=$pdo->prepare("INSERT INTO points_transactions(user_id,code_id,points_change,transaction_type,description) VALUES(?,?,?,'earned',?)");$q->execute([$uid,$row['code_id'],$row['points_value'],'Points earned for '.$row['product_name']]);$msg='Success! '.$row['points_value'].' points added.';$result='valid';}else{$msg='Code has just been redeemed.';$type='error';$result='used';}}
+$q=$pdo->prepare('INSERT INTO scan_attempts(user_id,submitted_code,result,details) VALUES(?,?,?,?)');$q->execute([$uid,$code,$result,$msg]);$pdo->commit();
+}catch(Throwable $e){if($pdo->inTransaction())$pdo->rollBack();$msg='Could not verify this code.';$type='error';}}
+require '../includes/header.php';?><div class="card form"><h1>Scan your product 📷</h1><p class="muted">Enter the unique code printed inside your food or beverage pack.</p><?php if($msg):?><p class="alert <?=e($type)?>"><?=e($msg)?></p><?php endif;?><form method="post"><label>Product code</label><input name="code" placeholder="RBX-XXXXXXXXXXXX" maxlength="40" required><button class="orange">Verify code & earn points</button></form></div><?php require '../includes/footer.php';?>

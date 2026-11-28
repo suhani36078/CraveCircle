@@ -1,0 +1,10 @@
+/config/db.php
+/uploads/products/*
+!/uploads/products/.gitkeep
+/uploads/rewards/*
+!/uploads/rewards/.gitkeep
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example

@@ -1,0 +1,1 @@
+</main><footer>CraveCircle · Scan · Collect Points · Get Rewards</footer></body></html>

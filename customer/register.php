@@ -1,0 +1,6 @@
+<?php
+require '../config/db.php';require '../includes/functions.php';$page_title='Register';$err='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$n=trim($_POST['name']??'');$em=trim($_POST['email']??'');$pw=$_POST['password']??'';
+if(!$n||!filter_var($em,FILTER_VALIDATE_EMAIL)||strlen($pw)<8)$err='Enter valid details and a password of at least 8 characters.';
+else{$q=$pdo->prepare('SELECT user_id FROM users WHERE email=?');$q->execute([$em]);if($q->fetch())$err='Email already registered.';else{$q=$pdo->prepare('INSERT INTO users(name,email,password_hash) VALUES(?,?,?)');$q->execute([$n,$em,password_hash($pw,PASSWORD_DEFAULT)]);$_SESSION['user_id']=(int)$pdo->lastInsertId();$_SESSION['user_name']=$n;header('Location: dashboard.php');exit;}}}
+require '../includes/header.php';?><div class="card form"><h1>Create your CraveCircle account 🎁</h1><?php if($err):?><p class="alert error"><?=e($err)?></p><?php endif;?><form method="post"><label>Name</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Password (8+ characters)</label><input type="password" name="password" minlength="8" required><button class="orange">Register</button></form><p>Already registered? <a href="login.php">Login</a></p></div><?php require '../includes/footer.php';?>

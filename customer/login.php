@@ -1,0 +1,4 @@
+<?php
+require '../config/db.php';require '../includes/functions.php';$page_title='Customer login';$err='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$q=$pdo->prepare("SELECT * FROM users WHERE email=? AND status='active'");$q->execute([trim($_POST['email']??'')]);$u=$q->fetch();if($u&&password_verify($_POST['password']??'',$u['password_hash'])){session_regenerate_id(true);$_SESSION['user_id']=(int)$u['user_id'];$_SESSION['user_name']=$u['name'];header('Location: dashboard.php');exit;}else $err='Invalid email or password.';}
+require '../includes/header.php';?><div class="card form"><h1>Welcome back 👋</h1><?php if($err):?><p class="alert error"><?=e($err)?></p><?php endif;?><form method="post"><label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="password" required><button>Login</button></form><p>New customer? <a href="register.php">Create account</a></p></div><?php require '../includes/footer.php';?>

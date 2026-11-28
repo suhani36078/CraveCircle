@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--purple:#64208b;--orange:#ff8a18;--cream:#fff9f1;--ink:#351348;--line:#eee1ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(130deg,#fffaf4,#f8effb);color:var(--ink);font-family:Nunito,Arial,sans-serif}a{color:inherit;text-decoration:none}.top{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:18px;background:#fffdfb;border-bottom:1px solid var(--line);position:sticky;top:0}.logo{font-size:25px;font-weight:900;color:var(--purple)}.logo span{color:var(--orange)}nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:800;font-size:14px}.wrap{width:min(1120px,92%);margin:30px auto;min-height:72vh}.hero{padding:28px;border-radius:24px;background:linear-gradient(110deg,#64208b,#9d46b8 60%,#ff8a18);color:white;animation:rise .5s}.hero h1{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 24px #5a28700c;animation:rise .45s}.points{font-size:38px;font-weight:900;color:#fff}.pointsbox{background:linear-gradient(110deg,#ff674f,#ff9b13);border-radius:20px;padding:24px;color:white}.btn,button{display:inline-block;border:0;border-radius:13px;padding:12px 18px;background:var(--purple);color:white;font:800 15px Nunito;cursor:pointer;transition:.2s}.btn:hover,button:hover{transform:translateY(-3px);box-shadow:0 8px 18px #64208b35}.orange{background:var(--orange);color:#351348}.light{background:#f3e7fa;color:var(--purple)}input,select,textarea{width:100%;padding:12px;border:1px solid #e6d9e9;border-radius:12px;margin:6px 0 14px;font:600 15px Nunito}label{font-weight:800;font-size:14px}.form{max-width:580px;margin:28px auto}.alert{padding:12px;border-radius:12px;font-weight:800}.success{background:#e6f7ec;color:#176b38}.error{background:#ffeded;color:#a32626}table{width:100%;border-collapse:collapse;background:white}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}th{background:#f5eafa;color:var(--purple)}.muted{color:#786d7e}footer{text-align:center;padding:24px;color:#786d7e}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(max-width:650px){.top{align-items:flex-start;flex-direction:column}.admin{display:block!important}}
+
+/* CraveCircle 3D motion refresh — shared by customer and factory-owner pages */
+:root{--purple:#64208b;--orange:#ff8a18;--cream:#fff9f1;--ink:#351348;--line:#eee1ef;--glass:rgba(255,255,255,.82)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 8% 12%,rgba(255,183,111,.26),transparent 29%),radial-gradient(ellipse at 92% 22%,rgba(177,105,218,.22),transparent 32%),linear-gradient(135deg,#fff8f0 0%,#f7edfc 52%,#fff5ec 100%);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(1px);opacity:.48}
+body:before{width:340px;height:340px;left:-150px;top:42%;background:radial-gradient(circle,rgba(255,145,38,.22),transparent 68%);animation:orbDrift 17s ease-in-out infinite alternate}
+body:after{width:420px;height:420px;right:-190px;top:18%;background:radial-gradient(circle,rgba(147,65,184,.2),transparent 68%);animation:orbDrift 21s ease-in-out infinite alternate-reverse}
+.top{z-index:20;background:rgba(255,253,251,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,203,235,.7);box-shadow:0 8px 30px rgba(70,24,91,.055);padding-top:18px;padding-bottom:18px}
+.logo{letter-spacing:-.7px;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}.logo:hover{transform:translateY(-2px) scale(1.035);filter:drop-shadow(0 6px 10px #64208b30)}
+nav a{position:relative;padding:9px 11px;border-radius:12px;transition:color .25s,background .25s,transform .25s}nav a:after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .28s}nav a:hover{background:#f5e9fb;color:var(--purple);transform:translateY(-2px)}nav a:hover:after{transform:scaleX(1)}
+.wrap{width:min(1240px,92%);margin:38px auto;perspective:1400px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 40px;border-radius:30px;background:linear-gradient(112deg,#5f1d86 0%,#9340b3 48%,#ff891b 100%);box-shadow:0 22px 48px rgba(94,32,125,.22),inset 0 1px 0 rgba(255,255,255,.25);transform:translateZ(0);animation:heroEnter .85s cubic-bezier(.16,1,.3,1) both}
+.hero:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:8%;top:-190px;border:1px solid rgba(255,255,255,.24);border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.055),0 0 0 48px rgba(255,255,255,.045),0 0 0 72px rgba(255,255,255,.035);animation:ringFloat 9s ease-in-out infinite}
+.hero:after{content:"";position:absolute;z-index:-1;width:110px;height:110px;right:28%;bottom:-78px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 15px rgba(255,255,255,.06);animation:ringFloat 7s ease-in-out infinite reverse}
+.hero h1{font-size:clamp(30px,4vw,44px);letter-spacing:-1.2px;text-shadow:0 3px 14px rgba(35,7,54,.16)}.hero p{font-size:17px;max-width:680px;line-height:1.65}
+.grid{gap:22px;margin:24px 0}
+.card,.pointsbox{position:relative;overflow:hidden;border-radius:25px;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s,border-color .38s;animation:cardEnter .72s cubic-bezier(.16,1,.3,1) both}
+.card{background:var(--glass);border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(65,25,83,.075),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card:before,.pointsbox:before{content:"";position:absolute;pointer-events:none;right:-65px;top:-78px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(125,57,157,.09);box-shadow:0 0 0 13px rgba(125,57,157,.035),0 0 0 27px rgba(125,57,157,.025);transition:transform .55s}
+.card:hover{transform:translateY(-9px) rotateX(2deg) rotateY(-1.5deg);box-shadow:0 24px 48px rgba(73,26,97,.14),0 5px 14px rgba(255,137,24,.07);border-color:#e5c9f0}
+.card:hover:before,.pointsbox:hover:before{transform:scale(1.18) translate(-10px,10px)}
+.pointsbox{background:linear-gradient(130deg,#ff674f 0%,#ff9419 75%,#ffad24 100%);box-shadow:0 18px 36px rgba(255,112,49,.2),inset 0 1px 0 rgba(255,255,255,.25)}.pointsbox:hover{transform:translateY(-9px) rotateX(2deg);box-shadow:0 27px 48px rgba(255,112,49,.28)}.pointsbox .points{font-size:clamp(36px,4vw,48px);letter-spacing:-1.3px;text-shadow:0 4px 12px rgba(113,39,11,.12)}
+.card h1,.card h2{letter-spacing:-.5px}.card h2{font-size:clamp(21px,2vw,27px)}
+.btn,button{position:relative;overflow:hidden;border-radius:14px;box-shadow:0 6px 14px rgba(85,28,117,.1);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}.btn:before,button:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.28) 48%,transparent 75%);transform:translateX(-130%);transition:transform .55s}.btn:hover:before,button:hover:before{transform:translateX(130%)}.btn:hover,button:hover{transform:translateY(-3px) scale(1.025);filter:saturate(1.12);box-shadow:0 12px 24px rgba(83,29,112,.2)}.btn:active,button:active{transform:translateY(0) scale(.98)}
+input,select,textarea{background:rgba(255,255,255,.9);transition:border-color .25s,box-shadow .25s,transform .25s}input:focus,select:focus,textarea:focus{outline:none;border-color:#a75bc2;box-shadow:0 0 0 4px rgba(151,72,183,.12),0 7px 18px rgba(100,32,139,.07);transform:translateY(-1px)}
+.form{padding:30px;border:1px solid rgba(255,255,255,.9);border-radius:26px;background:rgba(255,255,255,.86);box-shadow:0 22px 50px rgba(68,24,88,.1);backdrop-filter:blur(15px)}
+table{border-radius:16px;overflow:hidden}th{background:linear-gradient(90deg,#f4e7fa,#fff0e3)}tr{transition:background .2s}tbody tr:hover,tr:hover td{background:#fffaf5}td,th{padding:14px 16px}
+.alert{box-shadow:0 6px 18px rgba(100,32,139,.05);animation:cardEnter .4s ease both}
+footer{padding:30px 18px;letter-spacing:.2px}
+/* Admin dashboard gets a confident command-centre feel */
+body.admin-view .hero{background:linear-gradient(112deg,#351348 0%,#64208b 52%,#e87526 100%)}
+body.admin-view .grid .card{min-height:138px}
+body.admin-view .grid .card p:first-child{font-weight:800;color:#76527f}
+body.admin-view .grid .card .points{font-size:42px;color:#64208b!important;text-shadow:0 5px 14px rgba(100,32,139,.12)}
+.reveal{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}.reveal.is-visible{opacity:1;transform:none}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px) rotateX(-4deg) scale(.985)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ringFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-12px,12px,0) rotate(12deg)}}
+@keyframes orbDrift{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(45px,-35px,0) scale(1.12)}}
+@media(max-width:700px){.wrap{margin:22px auto}.hero{padding:28px 24px;border-radius:24px}.card,.pointsbox{border-radius:21px}.top{gap:10px}nav{gap:5px}nav a{padding:8px}.form{padding:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Demo Admin Credentials */
+.demo-credentials {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f0ff;
+    border: 1px solid #e6d2f5;
+    border-radius: 15px;
+    color: #42165c;
+}
+
+.demo-credentials h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.demo-credentials p {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.demo-credentials small {
+    display: block;
+    margin-top: 12px;
+    color: #806b8a;
+}
+
