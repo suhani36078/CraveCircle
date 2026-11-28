@@ -25,7 +25,7 @@ CraveCircle is a server-rendered PHP application. The browser displays customer 
 - `product_codes`: unique generated code linked to a product; tracks unused/redeemed/inactive state, redeemer and redemption time.
 - `points_transactions`: append-style record of points earned, spent or adjusted. Customer balance is the sum of `points_change` for that user.
 - `rewards`: reward catalogue and required points.
-- `redemptions`: customer reward requests, points spent and pending/approved/rejected/delivered status.
+- `redemptions`: customer reward requests, points spent and redemption status. Currently, redemption requests are recorded as pending.
 - `scan_attempts`: valid, invalid, used or inactive code attempts for monitoring.
 
 ```mermaid
@@ -69,6 +69,7 @@ flowchart TD
 - The same transaction records a scan attempt and commits the code state and points ledger together.
 - Customer and admin passwords are stored using PHP `password_hash()` and checked with `password_verify()`.
 - Database queries use PDO prepared statements for user-supplied values.
+- Database transactions and row locking help prevent two simultaneous requests from successfully redeeming the same code.
 
 These controls help prevent accidental/double redemption. They do not independently prove a retail purchase and do not prevent sharing an unused code before it is claimed.
 
