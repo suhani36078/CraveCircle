@@ -55,4 +55,11 @@ Run the tests in the local XAMPP environment and replace `Not run` with the actu
 6. Admin scan monitor showing attempts.
 7. Reward request and customer history.
 
+## Overall Testing Status
+
+Testing is being performed manually using the local XAMPP environment.
+The test cases marked as "Not run" are still pending and should be completed before final submission.
+Screenshots and test observations will be added as evidence after testing the final version of the application.
+No test is marked as passed unless it has been performed and verified.
+
 **Important:** Screenshots shared during development are useful progress evidence, but run the complete test set again after the final code and CSS updates. Update the table to match what actually happens.
